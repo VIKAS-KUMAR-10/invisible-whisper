@@ -65,6 +65,25 @@ let loadedFileEncode = null;
 let loadedFileDecode = null;
 let maxCapacityEncode = 0;
 
+function renderFileInfo(container, lines) {
+  container.replaceChildren();
+
+  lines.forEach((line, index) => {
+    if (index > 0) {
+      container.appendChild(document.createElement('br'));
+    }
+
+    if (line.strong) {
+      const strong = document.createElement('strong');
+      strong.textContent = line.strong;
+      container.appendChild(strong);
+      container.appendChild(document.createTextNode(line.text || ''));
+    } else {
+      container.appendChild(document.createTextNode(line.text || ''));
+    }
+  });
+}
+
 // Initialize app
 function init() {
   // Init visual effects
@@ -200,11 +219,11 @@ async function handleFileSelect(file, mode) {
       const specStr = `${audioBuffer.sampleRate / 1000}kHz 16-bit ${audioBuffer.numberOfChannels === 2 ? 'Stereo' : 'Mono'}`;
       
       fileInfoEncode.style.display = 'block';
-      fileInfoEncode.innerHTML = `
-        <strong>${file.name}</strong> • ${formattedSize}<br>
-        Specs: ${specStr}<br>
-        Capacity: Max ${maxChars.toLocaleString()} characters
-      `;
+      renderFileInfo(fileInfoEncode, [
+        { strong: file.name, text: ` • ${formattedSize}` },
+        { text: `Specs: ${specStr}` },
+        { text: `Capacity: Max ${maxChars.toLocaleString()} characters` }
+      ]);
       
       updateCharCounter();
       window.DomHelpers.showStatus(statusBar, 'Audio file loaded and decoded successfully.', 'ok');
@@ -233,10 +252,10 @@ async function handleFileSelect(file, mode) {
       const specStr = `${info.fmt.sampleRate / 1000}kHz ${info.fmt.bitsPerSample}-bit ${info.fmt.numChannels === 2 ? 'Stereo' : 'Mono'}`;
       
       fileInfoDecode.style.display = 'block';
-      fileInfoDecode.innerHTML = `
-        <strong>${file.name}</strong> • ${formattedSize}<br>
-        Specs: ${specStr}
-      `;
+      renderFileInfo(fileInfoDecode, [
+        { strong: file.name, text: ` • ${formattedSize}` },
+        { text: `Specs: ${specStr}` }
+      ]);
       window.DomHelpers.showStatus(statusBar, 'Audio file loaded successfully.', 'ok');
     }
   } catch (err) {
@@ -378,7 +397,7 @@ async function runEncodeFlow() {
     } else if (err instanceof window.CryptoError) {
       window.DomHelpers.showStatus(statusBar, `🔐 ${err.message}`, 'error');
     } else {
-      window.DomHelpers.showStatus(statusBar, 'An unexpected error occurred during encoding: ' + err.message + ' ' + (err.stack || ''), 'error');
+      window.DomHelpers.showStatus(statusBar, 'An unexpected error occurred during encoding: ' + err.message, 'error');
     }
   } finally {
     btnEncode.classList.remove('loading-active');
