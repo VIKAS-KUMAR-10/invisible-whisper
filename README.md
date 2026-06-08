@@ -1,6 +1,6 @@
 # Invisible Whisper — Audio Steganography Portal
 
-Invisible Whisper is an offline-first, client-side audio steganography portal operating in 2026. It allows users to securely conceal encrypted secret messages within standard WAV audio files using Least Significant Bit (LSB) encoding.
+Invisible Whisper is an offline-first, client-side audio steganography portal. It allows users to securely conceal encrypted secret messages within standard WAV audio files using Least Significant Bit (LSB) encoding.
 
 ---
 
@@ -116,33 +116,20 @@ Invisible Whisper offers dual operational pipelines:
 ## How to Run
 
 1. Clone or download this repository.
-2. Direct-run by double clicking `/public/index.html` in your web browser. No compilation, build servers, or external packages are required.
+2. Direct-run by double clicking `/public/index.html` (or `index.html` at the project root) in your web browser. No compilation, build servers, or external packages are required.
 3. The portal works **100% offline** (Zero Server Contact).
 
----
-
-## Automated Verification Tests
-
-Verify the cryptographic, steganographic, and integrity components with our vanilla JS test suite:
-
+Alternatively, you can serve the files locally using Python:
 ```bash
-node tests/
+npm start
 ```
-
----
-
-## CEH Exam Context
-
-This application demonstrates critical methodologies covered under **Certified Ethical Hacker (CEH) Domain 9: Cryptography & Steganography**:
-* **Steganography types**: LSB (Least Significant Bit) insertion.
-* **Steganographic cover media**: Audio files (.wav).
-* **Stego-only attack mitigations**: Strong AEAD encryption of the embedded payload.
+and then visit `http://localhost:8000`.
 
 ---
 
 ## UI/UX Design Token Specifications
 
-The user interface uses a **2026 space cybertheme** with the following design tokens:
+The user interface uses a **space cybertheme** with the following design tokens:
 * `--void`: `#030508` (Deep, near-black space background)
 * `--surface`: `#0d1117` (Glass container panels)
 * `--accent`: `#b1ff00` (High-contrast neon volt green CTA)
