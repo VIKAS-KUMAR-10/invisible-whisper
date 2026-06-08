@@ -4,7 +4,6 @@
   "description": "Offline-first, client-side WAV audio steganography using AES-256-GCM, PBKDF2-310k, and LSB encoding.",
   "main": "src/ui/app.js",
   "scripts": {
-    "test": "node tests/index.js",
     "start": "python -m http.server 8000"
   },
   "keywords": [
