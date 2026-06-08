@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Invisible Whisper — Secure offline audio steganography using AES-256-GCM, PBKDF2-310k, and LSB encoding. Conceal messages inside WAV audio files with zero server contact.">
+  <title>Invisible Whisper — Audio Steganography</title>
+
+  <!-- Typography Load (Bebas Neue and DM Mono via single link) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&display=swap" rel="stylesheet">
+
+  <!-- Core Theme & Layout Styles -->
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- Floating background orb container (rendered dynamically via visualEffects.js) -->
+
+  <main class="app-container">
+    
+    <!-- Left Column: Branding, tags, steps and specs -->
+    <section class="branding-col">
+      <div class="wordmark">
+        <span class="text-white">Invisible</span>
+        <span class="text-accent">Whisper</span>
+      </div>
+      
+      <div class="tagline">AES-256 · LSB Steganography · Zero Server Contact</div>
+      
+      <!-- 3-Step Visual Flow Diagram -->
+      <div class="flow-diagram" aria-label="Steganography Pipeline Flow">
+        <div class="flow-step">
+          <span class="flow-num">①</span>
+          <span class="flow-label">Message → AES-256-GCM Encryption</span>
+        </div>
+        <div class="flow-step">
+          <span class="flow-num">②</span>
+          <span class="flow-label">Encrypted bytes → LSB Embed in WAV samples</span>
+        </div>
+        <div class="flow-step">
+          <span class="flow-num">③</span>
+          <span class="flow-label">Stego WAV → SHA-256 Integrity Verified</span>
+        </div>
+      </div>
+
+      <!-- Stat Badges -->
+      <div class="stats-row">
+        <div class="stat-badge">
+          <span class="stat-val accent">310K</span>
+          <span class="stat-lbl">PBKDF2 Iterations</span>
+        </div>
+        <div class="stat-badge">
+          <span class="stat-val plasma">256</span>
+          <span class="stat-lbl">Bit Encryption Key</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Right Column: Card panel -->
+    <section class="panel-col">
+      <div class="glass-card">
+        
+        <!-- Tab Switcher -->
+        <header class="tab-switcher" role="tablist">
+          <button id="tab-encode" class="tab-btn active" role="tab" aria-selected="true" aria-controls="encode-form" aria-label="Switch to encode tab">Encode</button>
+          <button id="tab-decode" class="tab-btn" role="tab" aria-selected="false" aria-controls="decode-form" aria-label="Switch to decode tab">Decode</button>
+        </header>
+
+        <!-- Encode Form -->
+        <div id="encode-form" class="tab-content active" role="tabpanel" aria-labelledby="tab-encode">
+          
+          <!-- File Drop Zone -->
+          <div class="form-group">
+            <label class="field-lbl">Target Audio File</label>
+            <div class="drop-zone" id="drop-zone-encode" aria-label="Drop audio file for encoding">
+              <svg class="drop-zone-icon" viewBox="0 0 24 24">
+                <path d="M12 5v14M5 12h14" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <div class="drop-title">Drop Audio Here</div>
+              <div class="drop-sub">MP3, WAV, M4A, OGG • Click to browse</div>
+              <input type="file" id="file-input-encode" class="file-input" accept="audio/*">
+            </div>
+            <!-- File Info specs details -->
+            <div id="file-info-encode" class="file-info-bar"></div>
+          </div>
+
+          <!-- Secret Message Textarea -->
+          <div class="form-group">
+            <div class="field-label-row">
+              <label for="secret-message" class="field-lbl">Secret Message</label>
+              <span id="char-counter" class="char-counter">0 chars</span>
+            </div>
+            <div class="textarea-wrapper">
+              <textarea id="secret-message" class="custom-textarea" placeholder="Enter your secret message..." aria-label="Enter secret message"></textarea>
+            </div>
+          </div>
+
+          <!-- Password field -->
+          <div class="form-group">
+            <label for="password-encode" class="field-lbl">Decryption Password</label>
+            <div class="password-wrapper">
+              <input type="password" id="password-encode" class="custom-input" placeholder="Type password to encrypt key..." autocomplete="new-password" aria-label="Decryption Password">
+              <button type="button" id="toggle-password-encode" class="eye-toggle-btn" aria-label="Toggle password visibility">
+                <svg class="eye-icon" viewBox="0 0 24 24">
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                  <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+              </button>
+            </div>
+            <!-- Password Strength Bar -->
+            <div id="strength-meter-encode" class="strength-meter" aria-label="Password strength meter">
+              <div class="strength-segment"></div>
+              <div class="strength-segment"></div>
+              <div class="strength-segment"></div>
+              <div class="strength-segment"></div>
+            </div>
+          </div>
+
+          <!-- Primary Button -->
+          <button id="btn-encode" class="primary-btn" aria-label="Encode message into audio file">
+            <span class="btn-spinner"></span>
+            <span>Encode & Download</span>
+          </button>
+        </div>
+
+        <!-- Decode Form (Hidden by default) -->
+        <div id="decode-form" class="tab-content" role="tabpanel" aria-labelledby="tab-decode" style="display:none;">
+          
+          <!-- File Drop Zone -->
+          <div class="form-group">
+            <label class="field-lbl">Stego Audio File</label>
+            <div class="drop-zone" id="drop-zone-decode" aria-label="Drop audio file for decoding">
+              <svg class="drop-zone-icon" viewBox="0 0 24 24">
+                <path d="M12 5v14M5 12h14" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <div class="drop-title">Drop Audio Here</div>
+              <div class="drop-sub">PCM WAV • Click to browse</div>
+              <input type="file" id="file-input-decode" class="file-input" accept="audio/wav">
+            </div>
+            <!-- File Info specs details -->
+            <div id="file-info-decode" class="file-info-bar"></div>
+          </div>
+
+          <!-- Password field -->
+          <div class="form-group">
+            <label for="password-decode" class="field-lbl">Decryption Password</label>
+            <div class="password-wrapper">
+              <input type="password" id="password-decode" class="custom-input" placeholder="Enter password to decrypt key..." autocomplete="new-password" aria-label="Decryption Password">
+              <button type="button" id="toggle-password-decode" class="eye-toggle-btn" aria-label="Toggle password visibility">
+                <svg class="eye-icon" viewBox="0 0 24 24">
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                  <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Primary Button -->
+          <button id="btn-decode" class="primary-btn" aria-label="Extract message from audio file">
+            <span class="btn-spinner"></span>
+            <span>Decode Message</span>
+          </button>
+
+          <!-- Decoded Output Card (Hidden by default) -->
+          <div id="decoded-card" class="decoded-card" aria-label="Decrypted message display box">
+            <div class="decoded-hdr-row">
+              <span class="decoded-hdr">Decrypted Message</span>
+              <button id="btn-copy" class="copy-btn" aria-label="Copy decrypted message">Copy</button>
+            </div>
+            <div id="decoded-body" class="decoded-body"></div>
+          </div>
+        </div>
+
+        <!-- Shared Status Bar (Inside Card) -->
+        <div id="status-bar" class="status-bar" role="alert" aria-live="polite">
+          <span class="status-icon"></span>
+          <span class="status-text"></span>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Core JavaScript Libraries & Engines -->
+  <script src="../src/errors.js"></script>
+  <script src="../src/crypto/keyManager.js"></script>
+  <script src="../src/crypto/aesEngine.js"></script>
+  <script src="../src/integrity/hashVerifier.js"></script>
+  <script src="../src/stego/encoder.js"></script>
+  <script src="../src/stego/decoder.js"></script>
+  <script src="../src/ui/domHelpers.js"></script>
+  <script src="../src/ui/visualEffects.js"></script>
+  <script src="../src/ui/app.js"></script>
+</body>
+</html>

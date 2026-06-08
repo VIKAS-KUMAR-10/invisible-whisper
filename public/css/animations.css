@@ -1,0 +1,67 @@
+/* Background Orb Floating Animations */
+@keyframes float-a {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-30px);
+  }
+}
+
+@keyframes float-b {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(-40px);
+  }
+}
+
+@keyframes float-c {
+  0%, 100% {
+    transform: translate(0, 0);
+  }
+  50% {
+    transform: translate(-20px, -20px);
+  }
+}
+
+/* UI Panel Entrance Animations */
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Spinner Loading State */
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Interactive Element Pulse Glow */
+@keyframes pulse-glow {
+  0%, 100% {
+    box-shadow: 0 0 20px var(--accent-dim);
+  }
+  50% {
+    box-shadow: 0 0 40px rgba(177, 255, 0, 0.30);
+  }
+}
+
+/* General transitions classes */
+.fade-out {
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+
+.fade-in {
+  opacity: 1;
+  transition: opacity 0.20s ease;
+}

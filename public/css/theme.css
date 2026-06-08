@@ -1,0 +1,24 @@
+:root {
+  /* Color System */
+  --void:          #030508;          /* page background — near-black with blue tint */
+  --surface:       #0d1117;          /* card/panel backgrounds */
+  --glass:         rgba(255, 255, 255, 0.04);
+  --border:        rgba(255, 255, 255, 0.08);
+  --accent:        #b1ff00;          /* neon volt green — primary CTA color */
+  --accent-dim:    rgba(177, 255, 0, 0.15);
+  --plasma:        #00e5ff;          /* electric cyan — secondary highlights */
+  --danger:        #ff4d6d;
+  --warn:          #ffbe0b;
+  --success:       #b1ff00;
+  --text-primary:  #f0f4f8;
+  --text-muted:    rgba(240, 244, 248, 0.45);
+
+  /* Radius System */
+  --radius-sm:     8px;
+  --radius-md:     16px;
+  --radius-lg:     24px;
+
+  /* Typography */
+  --font-display:  'Bebas Neue', sans-serif;
+  --font-body:     'DM Mono', monospace;
+}

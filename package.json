@@ -1,0 +1,24 @@
+{
+  "name": "invisible-whisper",
+  "version": "1.0.0",
+  "description": "Offline-first, client-side WAV audio steganography using AES-256-GCM, PBKDF2-310k, and LSB encoding.",
+  "main": "src/ui/app.js",
+  "scripts": {
+    "test": "node tests/index.js",
+    "start": "python -m http.server 8000"
+  },
+  "keywords": [
+    "steganography",
+    "audio-steganography",
+    "wav",
+    "lsb",
+    "cryptography",
+    "aes-256-gcm",
+    "pbkdf2",
+    "security"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {},
+  "devDependencies": {}
+}
