@@ -116,7 +116,7 @@ Invisible Whisper offers dual operational pipelines:
 ## How to Run
 
 1. Clone or download this repository.
-2. Direct-run by double clicking `/public/index.html` (or `index.html` at the project root) in your web browser. No compilation, build servers, or external packages are required.
+2. **Direct-Run:** Double click the root [index.html](file:///d:/Downloads-D/Silent%20Whisper/invisible-whisper/index.html) in any web browser. No compilation, build servers, or external packages are required.
 3. The portal works **100% offline** (Zero Server Contact).
 
 Alternatively, you can serve the files locally using Python:
@@ -127,12 +127,75 @@ and then visit `http://localhost:8000`.
 
 ---
 
+## Project Directory Layout
+
+```
+.
+├── .github/workflows/   # GitHub Actions CI/CD workflows
+│   └── deploy-pages.yml # Deployment workflow for GitHub Pages
+├── assets/              # Shared static media/image assets
+│   └── noise.svg        # Cyber-theme background noise texture
+├── css/                 # Styling stylesheets
+│   ├── theme.css        # HSL color palettes and CSS variables
+│   ├── animations.css   # Keyframe definitions and micro-animations
+│   └── styles.css       # Core layout structure and responsive grids
+├── src/                 # Client-side core logic and steganography engine
+│   ├── crypto/
+│   │   ├── keyManager.js  # Key derivation via PBKDF2-HMAC-SHA256
+│   │   └── aesEngine.js   # AES-256-GCM authenticated encryption
+│   ├── integrity/
+│   │   └── hashVerifier.js# SHA-256 digest & constant-time validation
+│   ├── stego/
+│   │   ├── encoder.js     # WAV chunk parser & LSB encoder
+│   │   └── decoder.js     # Stego WAV payload extractor
+│   ├── ui/
+│   │   ├── domHelpers.js  # Password strength, clipboard, & status HUD
+│   │   ├── visualEffects.js# Custom canvas floating background particles
+│   │   └── app.js         # UI routing, input handlers, & main loop glue
+│   └── errors.js        # Structured error types (CryptoError, etc.)
+├── tests/               # Testing suite
+│   └── index.js         # Script roundtrip verification tests
+├── index.html           # Main entry point (App UI)
+├── package.json         # Scripts and project metadata
+└── README.md            # Project documentation
+```
+
+---
+
+## Module & Code Architecture
+
+The application is modularized into dedicated namespaces attached to the global scope when running in the browser, while using standard CommonJS `require` / `module.exports` when executed in Node.js for tests:
+
+*   **`CryptoError` / `IntegrityError`** ([errors.js](file:///d:/Downloads-D/Silent%20Whisper/invisible-whisper/src/errors.js)): Standardized custom exception handling hierarchy.
+*   **`KeyManager`** ([keyManager.js](file:///d:/Downloads-D/Silent%20Whisper/invisible-whisper/src/crypto/keyManager.js)): Derives keys using a high 310,000 PBKDF2 iteration count to defend against high-throughput GPU dictionary attacks.
+*   **`AesEngine`** ([aesEngine.js](file:///d:/Downloads-D/Silent%20Whisper/invisible-whisper/src/crypto/aesEngine.js)): Cryptographically secure data protection using authenticated symmetric AES-256-GCM.
+*   **`HashVerifier`** ([hashVerifier.js](file:///d:/Downloads-D/Silent%20Whisper/invisible-whisper/src/integrity/hashVerifier.js)): Implements SHA-256 calculations and constant-time string comparison (`timingSafeEqual`) to protect against timing side-channel attacks.
+*   **`StegoEncoder`** ([encoder.js](file:///d:/Downloads-D/Silent%20Whisper/invisible-whisper/src/stego/encoder.js)): Performs binary WAV dissection, sample unpacking, LSB insertion, and rebuilds the RIFF/WAVE container payload.
+*   **`StegoDecoder`** ([decoder.js](file:///d:/Downloads-D/Silent%20Whisper/invisible-whisper/src/stego/decoder.js)): Extracts hidden message bits from WAV binary stream.
+
+---
+
+## Hosting & Deployment
+
+This project is fully static and client-side, making it highly compatible with modern zero-config deployment platforms:
+
+### 1. Vercel
+Because the repository serves directly from the root folder, it is fully compatible with **Vercel Zero-Config**.
+*   Import the repository into Vercel.
+*   Leave all build and output directory settings to their default values.
+*   Vercel will serve the root `index.html` at your domain automatically.
+
+### 2. GitHub Pages
+A GitHub workflow is provided in [.github/workflows/deploy-pages.yml](file:///d:/Downloads-D/Silent%20Whisper/invisible-whisper/.github/workflows/deploy-pages.yml) to deploy on pushes to `main`. It compiles the static assets into a temporary `_site` output folder and deploys them to the default environment.
+
+---
+
 ## UI/UX Design Token Specifications
 
 The user interface uses a **space cybertheme** with the following design tokens:
-* `--void`: `#030508` (Deep, near-black space background)
-* `--surface`: `#0d1117` (Glass container panels)
-* `--accent`: `#b1ff00` (High-contrast neon volt green CTA)
-* `--plasma`: `#00e5ff` (Electric cyan status highlights)
-* Typography displays custom Google Fonts: `Bebas Neue` (for titles) and `DM Mono` (for textareas/inputs).
-* Layout elements feature custom blurred orb floating parallax effects.
+*   `--void`: `#030508` (Deep, near-black space background)
+*   `--surface`: `#0d1117` (Glass container panels)
+*   `--accent`: `#b1ff00` (High-contrast neon volt green CTA)
+*   `--plasma`: `#00e5ff` (Electric cyan status highlights)
+*   Typography displays custom Google Fonts: `Bebas Neue` (for titles) and `DM Mono` (for textareas/inputs).
+*   Layout elements feature custom blurred orb floating parallax effects.
