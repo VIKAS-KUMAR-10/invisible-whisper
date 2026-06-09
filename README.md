@@ -1,4 +1,4 @@
-# Invisible Whisper — Audio Steganography Portal
+# Invisible Whisper an Audio Steganography Portal
 
 Invisible Whisper is an offline-first, client-side audio steganography portal. It allows users to securely conceal encrypted secret messages within standard WAV audio files using Least Significant Bit (LSB) encoding.
 
